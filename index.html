@@ -96,6 +96,18 @@
 .lang-switch:hover, .lang-switch:focus-visible{ opacity:1; }
 .layer__red .lang-switch{ opacity:1; }
 
+/* ---------- billentyuzetes fokusz (Hallmark #264, Ender 2026-11-28) ----------
+   Az app.css a{outline:none!important} es button{outline:none!important} szabalya
+   minden fokusz-jelet eltuntetett. Csak billentyuzetre (focus-visible) jelenik meg,
+   egerrel kattintva nem, tehat a kinezet nem valtozik. */
+html body a:focus-visible,
+html body button:focus-visible,
+html body input:focus-visible,
+html body [tabindex]:focus-visible{
+  outline:2px solid var(--accent,#D2504A) !important;
+  outline-offset:4px;
+}
+
 /* ---------- reel: teljes szeles video ---------- */
 /* A piros reteg maszk-kore z-index 5-on ul es a videora festene egy sotet foltot.
    A videot fole emeljuk, igy a kor nem takarja a Lejatszas feliratot. */
@@ -391,4 +403,15 @@ document.querySelectorAll('a.js-nav').forEach(function(a){
   var cb=document.querySelector('.js-reel-close'); if(cb) cb.addEventListener('click', close);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
 })();
-</script><script defer="defer" src="assets/vendor/swiper-bundle.min.js"></script><script defer="defer" src="assets/js/zene-slider.js"></script></body></html>
+</script><script defer="defer" src="assets/vendor/swiper-bundle.min.js"></script><script defer="defer" src="assets/js/zene-slider.js"></script><script>
+/* Billentyuzetes bejaras (Hallmark #264, 2026-11-28): a piros reteg es a hover-masolatok
+   ugyanazokat a linkeket ismetlik lathatatlanul. Tab-bal ne alljon meg rajtuk, kepernyoolvaso
+   ne olvassa fel duplan; egerrel tovabbra is kattinthatok. */
+(function(){
+  var red=document.querySelector('.layer__red'); if(red) red.setAttribute('aria-hidden','true');
+  document.querySelectorAll('.layer__red a, .layer__red button, .heading-mask_el__masking').forEach(function(el){
+    if(el.classList.contains('heading-mask_el__masking')){ el.setAttribute('aria-hidden','true'); el.querySelectorAll('a,button').forEach(function(a){ a.tabIndex=-1; }); }
+    else el.tabIndex=-1;
+  });
+})();
+</script></body></html>

@@ -8,7 +8,7 @@
 <meta name="description" content="Before, an unreleased song by MXNDR.">
 <meta property="og:type" content="music.song">
 <meta property="og:title" content="Before - Max Ender">
-<meta property="og:description" content="Unreleased. Listen with the lyrics, download the WAV.">
+<meta property="og:description" content="Unreleased. Listen with the lyrics.">
 <meta property="og:url" content="https://mxndr.com/before/">
 <meta property="og:image" content="https://mxndr.com/before/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -111,12 +111,6 @@
     color: var(--ink-dim); margin-right: -.34em;
     transition: color .6s var(--ease), opacity .6s var(--ease);
   }
-  /* A small dedication under the title: shows for ten seconds, then fades out for good. */
-  .dedication {
-    margin-top: -1rem; font-size: .75rem; font-weight: 400; letter-spacing: .2em;
-    color: var(--ink-dim); animation: dedication 10s linear forwards;
-  }
-  @keyframes dedication { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
   .play:hover .ring, .play:focus-visible .ring { border-color: var(--accent); }
   .play:hover .hint, .play:focus-visible .hint { color: var(--accent); }
   .play:focus-visible { outline: none; }
@@ -176,15 +170,6 @@
     background: rgba(13, 7, 18, .78);
     display: grid; justify-items: center; gap: 1.25rem; text-align: center;
   }
-  .download {
-    display: inline-block; padding: 1rem 2.2rem; border-radius: 999px;
-    border: 1px solid var(--accent); color: var(--night); background: var(--accent);
-    font-size: .875rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase;
-    text-decoration: none; white-space: nowrap;
-    transition: background .4s var(--ease), color .4s var(--ease), transform .2s var(--ease);
-  }
-  .download:hover, .download:focus-visible { background: transparent; color: var(--accent); outline: none; }
-  .download:active { transform: scale(.98); }
   .meta { margin: 0; font-size: .875rem; letter-spacing: .12em; color: var(--ink-dim); }
 
   .bar {
@@ -232,7 +217,6 @@
 <p class="brand"><img src="max-ender.png" alt="Max Ender" width="900" height="82"></p>
 <nav class="links" aria-label="Page">
   <a href="#lyrics">Lyrics</a>
-  <a href="#download">Download WAV</a>
 </nav>
 
 <main>
@@ -240,7 +224,6 @@
     <button class="play" id="play" type="button" aria-label="Play Before">
       <span class="ring" aria-hidden="true"></span>
       <span class="word">BEFORE</span>
-      <span class="dedication">(for ChillPanic)</span>
       <span class="hint" id="hint">Click to listen</span>
     </button>
     <p class="line" id="line" aria-live="polite"><span></span><span></span></p>
@@ -250,8 +233,7 @@
     <h2>Lyrics</h2>
   </section>
 
-  <footer id="download">
-    <a class="download" href="Before.wav" download="MXNDR - Before.wav">Download WAV</a>
+  <footer>
     <p class="meta">MXNDR, Before. Unreleased, 2026.</p>
   </footer>
 </main>

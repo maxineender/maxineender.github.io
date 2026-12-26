@@ -125,7 +125,12 @@ html body [tabindex]:focus-visible{
 .reel-modal__close:hover{ opacity:1; }
 
 /* ---------- mobil javitasok (2026-08-29) ---------- */
-html, body{ max-width:100%; overflow-x:hidden; }
+/* Only the root element may scroll. With overflow set on both, the body became a second
+   scroll box with an 18 px range, and on phones it swallowed every finger drag (Ender,
+   2026-12-26). The body tag also carries an inline overflow:auto, hence !important. */
+html, body{ max-width:100%; }
+html{ overflow-x:hidden; }
+body{ overflow:visible !important; }
 .layer, .container, .main-layer{ max-width:100vw; overflow-x:clip; }
 /* a Bootstrap sorok negativ margoja lokte ki oldalra a lapot */
 .row{ margin-left:0 !important; margin-right:0 !important; }
@@ -340,7 +345,7 @@ document.querySelectorAll('a.js-nav').forEach(function(a){
   });
 })();
 
-</script><script defer="defer" src="assets/vendor/swiper-bundle.min.js"></script><script defer="defer" src="assets/js/zene-slider.js"></script><script defer="defer" src="assets/js/reel.js"></script><script>
+</script><script defer="defer" src="assets/vendor/swiper-bundle.min.js"></script><script defer="defer" src="assets/js/zene-slider.js"></script><script defer="defer" src="assets/js/reel.js?v=2"></script><script>
 /* Billentyuzetes bejaras (Hallmark #264, 2026-11-28): a piros reteg es a hover-masolatok
    ugyanazokat a linkeket ismetlik lathatatlanul. Tab-bal ne alljon meg rajtuk, kepernyoolvaso
    ne olvassa fel duplan; egerrel tovabbra is kattinthatok. */

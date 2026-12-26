@@ -81,7 +81,7 @@
     frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vids[at].getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';
     vids[at].pause();
     if(window.__lenis && window.__lenis.stop) window.__lenis.stop();
-    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
   }
   function close(){
     if(!isOpen) return;
@@ -89,7 +89,7 @@
     modal.classList.remove('is-open');
     frame.innerHTML = '';
     if(window.__lenis && window.__lenis.start) window.__lenis.start();
-    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
     play();
   }
   hit.addEventListener('click', open);

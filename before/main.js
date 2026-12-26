@@ -105,6 +105,33 @@
     const target = document.querySelector(a.getAttribute('href'));
     if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   }));
+
+  // The logo follows the pointer, same motion as on the home page (app.bundle.js).
+  const brand = $('brand');
+  if (!reduced && matchMedia('(hover: hover)').matches) {
+    const link = brand.firstElementChild, pos = { x: 0, y: 0 }, goal = { x: 0, y: 0 };
+    let raf = 0, prev = 0;
+    const tick = (now) => {
+      const k = 1 - Math.pow(0.001, Math.min(0.1, Math.max(0, now - prev) / 1000));
+      prev = now;
+      pos.x += (goal.x - pos.x) * k;
+      pos.y += (goal.y - pos.y) * k;
+      const done = Math.abs(goal.x - pos.x) < 0.05 && Math.abs(goal.y - pos.y) < 0.05;
+      if (done) { pos.x = goal.x; pos.y = goal.y; }
+      link.style.transform = 'translate(' + pos.x + 'px, ' + pos.y + 'px)';
+      raf = done ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => { if (!raf) { prev = performance.now(); raf = requestAnimationFrame(tick); } };
+    brand.addEventListener('mousemove', (e) => {
+      const r = brand.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+      const d = Math.hypot(dx, dy), k = d ? Math.min(d, r.width / 2) / d : 0;
+      goal.x = dx * k; goal.y = dy * k;
+      wake();
+    });
+    brand.addEventListener('mouseleave', () => { goal.x = goal.y = 0; wake(); });
+  }
+
   toggle.addEventListener('click', () => {
     if (audio.paused) { if (ctx) ctx.resume(); audio.play(); } else audio.pause();
   });

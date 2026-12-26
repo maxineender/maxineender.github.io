@@ -61,6 +61,9 @@
     margin: 0; line-height: 0;
   }
   .brand img { display: block; width: 9.5rem; height: auto; }
+  /* The padding only enlarges the clickable area; the negative margin keeps the logo in place. */
+  .brand a { display: block; padding: .9rem; margin: -.9rem; -webkit-tap-highlight-color: transparent; }
+  .brand a:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
 
   .links {
     position: fixed; z-index: 3;
@@ -220,7 +223,7 @@
 <body>
 <canvas id="paint" aria-hidden="true"></canvas>
 <div class="fallback" aria-hidden="true"></div>
-<p class="brand"><img src="max-ender.png" alt="Max Ender" width="900" height="82"></p>
+<p class="brand" id="brand"><a href="/" aria-label="Max Ender, home page"><img src="max-ender.png" alt="Max Ender" width="900" height="82"></a></p>
 <nav class="links" aria-label="Page">
   <a href="#lyrics">Lyrics</a>
 </nav>
